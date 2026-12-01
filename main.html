@@ -1,16 +1,113 @@
 <!DOCTYPE html>
-
-<html>
-
+<html lang="en">
 <head>
-	<link rel="stylesheet" href="styles.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Soundbar</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: #a164df;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+
+    #buttons {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 24px;
+      padding: 20px;
+    }
+
+    .btn,
+    .stop {
+      background-color: #663399;
+      color: #ffffff;
+      border: none;
+      border-radius: 5px;
+      padding: 20px 38px;
+      font-size: 18px;
+      font-family: inherit;
+      cursor: pointer;
+      transition: opacity 0.2s ease, transform 0.1s ease;
+    }
+
+    .btn:hover,
+    .stop:hover {
+      opacity: 0.9;
+    }
+
+    .btn:active,
+    .stop:active {
+      transform: scale(0.97);
+    }
+
+    .btn:focus,
+    .stop:focus {
+      outline: none;
+    }
+  </style>
 </head>
-
 <body>
-	<!-- the entire body must be written by student -->
-    <script type="text/javascript" src="./script.js">
-</script>
 
+  <!-- Audio elements pointing to the sounds/ folder -->
+  <audio id="applause" src="sounds/applause.mp3"></audio>
+  <audio id="boo" src="sounds/boo.mp3"></audio>
+  <audio id="gasp" src="sounds/gasp.mp3"></audio>
+  <audio id="tada" src="sounds/tada.mp3"></audio>
+  <audio id="victory" src="sounds/victory.mp3"></audio>
+  <audio id="wrong" src="sounds/wrong.mp3"></audio>
+
+  <!-- Section containing all buttons -->
+  <section id="buttons"></section>
+
+  <script>
+    const sounds = ['applause', 'boo', 'gasp', 'tada', 'victory', 'wrong'];
+    const buttonsContainer = document.getElementById('buttons');
+
+    // Helper function to stop and reset all currently playing sounds
+    function stopSongs() {
+      sounds.forEach((sound) => {
+        const audio = document.getElementById(sound);
+        audio.pause();
+        audio.currentTime = 0;
+      });
+    }
+
+    // Create a button with class="btn" for each sound
+    sounds.forEach((sound) => {
+      const btn = document.createElement('button');
+      btn.classList.add('btn');
+      btn.innerText = sound;
+
+      btn.addEventListener('click', () => {
+        stopSongs();
+        document.getElementById(sound).play();
+      });
+
+      buttonsContainer.appendChild(btn);
+    });
+
+    // Create the stop button with class="stop"
+    const stopBtn = document.createElement('button');
+    stopBtn.classList.add('stop');
+    stopBtn.innerText = 'stop';
+
+    stopBtn.addEventListener('click', () => {
+      stopSongs();
+    });
+
+    buttonsContainer.appendChild(stopBtn);
+  </script>
 </body>
-
 </html>
